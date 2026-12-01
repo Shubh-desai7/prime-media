@@ -27,6 +27,9 @@ export default function Footer() {
           <div>
             <h4>Get in touch</h4>
             <ul>
+              {site.phones.map((p) => (
+                <li key={p.tel}><a href={`tel:${p.tel}`}>{p.display}</a></li>
+              ))}
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
               <li><a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
               <li>{site.address.line1}<br />{site.address.line2}</li>
@@ -35,6 +38,7 @@ export default function Footer() {
         </div>
         <div className="wrap">
           <small>© Prime Media. {site.tagline}.</small>
+          <p className="legal">{site.trademark}</p>
         </div>
       </footer>
     </>

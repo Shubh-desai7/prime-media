@@ -29,6 +29,12 @@ export default function ContactPage() {
               <a className="btn btn--lime" href={whatsappLink("Hi Prime Media! I'd like to check availability for my event.")} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
               <a className="btn btn--violet" href={`mailto:${site.email}`}>Email us</a>
             </div>
+            <h3 style={{ marginTop: "2.5rem" }}>Call</h3>
+            <p className="callrow">
+              {site.phones.map((p) => (
+                <a key={p.tel} href={`tel:${p.tel}`}>{p.display}</a>
+              ))}
+            </p>
             <h3 style={{ marginTop: "2.5rem" }}>Visit</h3>
             <p>{site.address.line1}<br />{site.address.line2}</p>
             <p className="note">Serving weddings and events across Gujarat and Maharashtra. {site.proof}.</p>

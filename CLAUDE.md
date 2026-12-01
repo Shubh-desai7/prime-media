@@ -22,7 +22,7 @@ There is no test suite.
 
 ## Business rules that shape the code
 
-These come from the client and are easy to break by accident. Details live in the three docs at the repo root.
+These come from the client and are easy to break by accident. Details live in the private docs repo (see "Private docs" below).
 
 - **Rented service, not a product.** Prime Media brings, sets up and runs the experience for the booked time. Never use "buy", "Book a demo" or product/spec language (Kinect, sensors, and so on). The call to action is **"Check your date"** or **"Get a quote"**.
 - **No prices anywhere on the site, and no pricing estimator.** Pricing is handled by the client's point of contact (POC).
@@ -33,7 +33,8 @@ These come from the client and are easy to break by accident. Details live in th
 
 ## Architecture
 
-- `src/lib/site.ts`: the single source for contact details, the proof line, nav items and the `whatsappLink()` / `mailtoLink()` helpers. Contact values come from env vars (see `.env.example`).
+- `src/lib/site.ts`: the single source for contact details (phones, WhatsApp, email, address), the proof line, the trademark line, nav items and the `whatsappLink()` / `mailtoLink()` helpers. Env vars override the defaults (see `.env.example`). The default WhatsApp number comes from the client-shared reference site and deck and is **unverified**.
+- `public/video/`: three silent clips of Prime's **own** events (`hero.mp4` home hero, `welcome-floor.mp4`, `booth-demo.mp4`) with posters in `public/images/posters/`. `LoopVideo.tsx` plays them only while on screen and never autoplays under reduced motion; `Hero.tsx` takes a `video` prop. **Only add footage that is cleared in the private product notes; do not add other videos from the client's folder.**
 - `src/lib/photos.ts`: the photo registry (`photos`, `byName`). Images live in `public/images/{floor,booth}/`, resized from the client's originals. Add photos here so the gallery and pages pick them up.
 - `src/lib/floorRipple.ts`: **framework-free canvas engine** for the interactive floor. Themes: `tiles` (electric dance-floor tiles that light under the pointer, the hero default), `ripples`, `petals`, `sparkles`. `FloorDemo.tsx` and `Hero.tsx` only mount and unmount it. Keep animation logic in the lib file, not in React state. It pauses when the tab is hidden and honours `prefers-reduced-motion`.
 - **Motion layer (GSAP).** Import from `@/lib/gsap` (registers plugins; client components only). All motion is wrapped in `gsap.matchMedia()` with `MOTION_OK` (`prefers-reduced-motion: no-preference`) so reduced-motion users get a static page.
@@ -51,17 +52,20 @@ The preview browser pane often throttles `requestAnimationFrame` to about 1 fps,
 
 ## Brand
 
-The design follows `BRAND_GUIDE.md`. Key points that matter when editing UI:
+The design follows `docs-private/BRAND_GUIDE.md`. Key points that matter when editing UI:
 - Buttons use **lime with dark ink text** (15:1 contrast). Never white text on lime or the logo's green, and never the red tagline on violet.
 - The lime "beam" (`.beam`) echoes the logo's horizontal band and is the signature section divider.
 - Logo files: `public/logo.png` and `public/logo-sm.png` (from `assets/logo/logo-v2.png`). The logo is a raster image on a white background, so on dark sections place it on a white plate (see `.footer__logo`). A vector/transparent version is still needed.
 
-## Reference docs in this repo
+## Private docs
 
-- `PRIME_MEDIA_BRIEF.md`: discovery notes from the client's old site (its TG table is outdated, see the strategy doc).
-- `STRATEGY_ICP_AND_WEBSITE.md`: current ICP, problem, site plan and open questions.
-- `BRAND_GUIDE.md`: logo, colours, type, voice.
-- `assets/`: the client's source logos. `.claude/launch.json` is the dev-server config.
+Strategy, brand guide, product notes and the discovery brief are **not in this public repo**. They live in the private repo `Shubh-desai7/prime-media-docs`. Clone it into `docs-private/` at the project root (that folder is gitignored here):
+
+```bash
+git clone https://github.com/Shubh-desai7/prime-media-docs docs-private
+```
+
+Read `docs-private/STRATEGY_ICP_AND_WEBSITE.md` (ICP, plan), `docs-private/BRAND_GUIDE.md` (logo, colours, voice) and `docs-private/PRODUCT_NOTES.md` (products, which footage is cleared, legal flags) before changing content or design. Do not copy their contents into this public repo. `assets/` holds the client's source logos. `.claude/launch.json` is the dev-server config.
 
 ## Deployment (Vercel)
 
@@ -73,7 +77,8 @@ Import the repo in Vercel (framework auto-detected) and set these env vars. Each
 
 ## Known gaps
 
-- The POC's WhatsApp number and reply time are not yet supplied.
-- Photos are low-resolution scans from the old site, and the client has not supplied video or testimonials.
+- The default phone/WhatsApp numbers (+91 98984 45164, +91 99044 45164) come from the reference site and deck and still need client confirmation; the reply time is not yet supplied.
+- Guest consent for faces in the own wedding videos and photos; whether the client may use the "MagixPix" name publicly.
+- Own footage is low-resolution (the booth clip is 320×240). No testimonials yet.
 - No SVG or transparent logo yet.
 - Domain and Google Business Profile are not set up.

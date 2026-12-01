@@ -6,13 +6,23 @@ import FloorDemo from "@/components/FloorDemo";
 import Hero from "@/components/Hero";
 import KeepsakeBuilder from "@/components/KeepsakeBuilder";
 import Marquee from "@/components/Marquee";
+import Faq from "@/components/Faq";
 import Story from "@/components/Story";
-import { byName, photos } from "@/lib/photos";
+import { byName } from "@/lib/photos";
 import { site } from "@/lib/site";
 
 const polA = byName("entrance-crowd");
 const polB = byName("prints-red");
 const polC = byName("friends");
+
+const faqs = [
+  { q: "Which occasions do you work with?", a: "Weddings and receptions, sangeet and other pre-wedding functions, birthdays and anniversaries, brand launches, mall events and private parties." },
+  { q: "Can the floor and the prints carry our names and theme?", a: "Yes. Welcome messages, floor effects, photo frames and the printed keepsake can be customised with your names, colours and message." },
+  { q: "What do you need at the venue?", a: "Our team checks the venue in advance and tells you exactly what is needed. We handle the setup and testing." },
+  { q: "Which areas do you cover?", a: "Across Gujarat and Maharashtra, and we have delivered 50+ weddings in both states. Tell us your city and we will confirm availability." },
+  { q: "How early should we book?", a: "As early as you can, especially in wedding season, so we can reserve your date and prepare your content." },
+  { q: "How do digital copies reach guests?", a: "By email and WhatsApp, alongside the printed keepsake." },
+];
 
 const words = [{ t: "Make" }, { t: "your" }, { t: "event" }, { t: "worth", em: true }, { t: "remembering.", em: true }];
 
@@ -20,6 +30,7 @@ export default function Home() {
   return (
     <>
       <Hero
+        video={{ src: "/video/hero.mp4", poster: "/images/posters/hero.jpg" }}
         eyebrow="Interactive floor projection + photobooth · Gujarat & Maharashtra"
         words={words}
         lead="We bring a floor that lights up under your guests' feet and a photobooth that sends everyone home with a printed keepsake. We set up and run both, for weddings and social events."
@@ -54,7 +65,7 @@ export default function Home() {
       />
       <div className="beam" aria-hidden />
 
-      <Marquee items={["Worth remembering", "Take it home", "Floor Projection", "MagixPix", "Weddings", "Gujarat", "Maharashtra"]} />
+      <Marquee items={["Weddings", "Sangeet nights", "Receptions", "Birthdays", "Anniversaries", "Brand launches", "Mall events", "Take it home"]} />
 
       {/* Positioning */}
       <section className="section section--dark section--glow" id="what">
@@ -126,17 +137,26 @@ export default function Home() {
         </div>
       </section>
 
-      <EventsStrip photos={photos.filter((_, i) => [0, 8, 1, 10, 4, 9, 7, 12].includes(i))} />
+      <EventsStrip photos={["welcome-sign", "prints-frames", "polka-dots", "booth-curtain", "wedding-arch", "prints-red", "corridor", "booth-stage"].map(byName)} />
 
       <section className="section">
         <div className="wrap">
           <span className="eyebrow" data-reveal>How it works</span>
           <h2 className="mega" data-reveal>From first message <em>to last dance.</em></h2>
-          <ol className="steps" data-reveal-group>
-            <li><h3>Tell us your date</h3><p>Share the occasion, city and date. It takes a minute, on WhatsApp or the form.</p></li>
-            <li><h3>We shape it with you</h3><p>Our team talks through the floor effects and the keepsake design, then confirms everything.</p></li>
-            <li><h3>We set up and run it</h3><p>We arrive, set up, and run it for the time you booked. You enjoy your event.</p></li>
+          <ol className="steps steps--4" data-reveal-group>
+            <li><h3>Share your idea</h3><p>Tell us the occasion, venue, city and date, on WhatsApp or the form.</p></li>
+            <li><h3>We design it</h3><p>We suggest the right setup, and our team builds the visuals with your names and theme.</p></li>
+            <li><h3>Setup &amp; testing</h3><p>We install, calibrate and test everything before your guests arrive.</p></li>
+            <li><h3>We stay on site</h3><p>Our team runs it for the time you booked, so you can enjoy your event.</p></li>
           </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <span className="eyebrow" data-reveal>Good to know</span>
+          <h2 className="mega" data-reveal>Questions <em>we hear often.</em></h2>
+          <div data-reveal><Faq items={faqs} /></div>
         </div>
       </section>
 
@@ -163,6 +183,7 @@ export default function Home() {
           <p className="lead center" data-reveal>{site.proof}. Tell us your occasion and date, and our team will get back to you on WhatsApp or email.</p>
           <div className="btn-row" style={{ justifyContent: "center" }} data-reveal>
             <Link className="btn btn--lime btn--xl" href="/contact" data-magnetic>Check your date</Link>
+            <a className="btn btn--ghost btn--xl" href={`tel:${site.phones[0].tel}`} data-magnetic>Call {site.phones[0].display}</a>
           </div>
         </div>
       </section>

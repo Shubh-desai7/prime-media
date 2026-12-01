@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
+import LoopVideo from "@/components/LoopVideo";
 import FloorDemo from "@/components/FloorDemo";
 import { byName, photos } from "@/lib/photos";
 
@@ -13,8 +14,21 @@ export const metadata: Metadata = {
     "Turn the floor into the moment everyone remembers. Interactive floor projection for weddings, receptions and social events across Gujarat and Maharashtra, set up and run by Prime Media.",
 };
 
-const hero = byName("entrance-crowd");
 const floor = photos.filter((p) => p.tag === "floor");
+
+const looks = [
+  { t: "A welcome with your names", d: "A WELCOME message, or the couple's names, appears at the entrance as guests arrive.", img: "welcome-sign" },
+  { t: "Patterns that ripple", d: "Dots, flowers and textures that move around every step along an aisle or dance floor.", img: "polka-dots" },
+  { t: "Petals that scatter", d: "Rose petals burst and drift away as guests walk through.", img: "welcome-petals" },
+  { t: "Games for kids & parties", d: "Playful floor games for kids' zones and party floors, on request.", img: "kids" },
+];
+
+const setup = [
+  { t: "We check your venue", d: "Our team checks the space in advance and tells you exactly what is needed." },
+  { t: "We build your content", d: "Names, theme and colours go into the floor content." },
+  { t: "We install and test", d: "Everything is set up, calibrated and tested before guests arrive." },
+  { t: "We stay on site", d: "Our team runs it for the time you booked." },
+];
 
 const faqs = [
   { q: "Do you set it up, or do we need a technician?", a: "We do everything. Our team brings the setup, installs it at your venue and runs it for the time you book." },
@@ -30,7 +44,7 @@ export default function FloorProjectionPage() {
     <>
       <Hero
         compact
-        bg={hero.src}
+        video={{ src: "/video/welcome-floor.mp4", poster: "/images/posters/welcome-floor.jpg" }}
         eyebrow="Floor Projection · Worth remembering"
         words={[{ t: "Turn" }, { t: "the" }, { t: "floor" }, { t: "into", em: true }, { t: "the", em: true }, { t: "moment.", em: true }]}
         lead="An interactive floor that responds to every step, with welcome messages, petals and patterns that bloom as guests walk, dance and play. We bring it, set it up and run it."
@@ -58,6 +72,36 @@ export default function FloorProjectionPage() {
           </div>
           <div className="frame">
             <Image src={byName("welcome-petals").src} alt={byName("welcome-petals").alt} width={1600} height={1195} sizes="(min-width: 900px) 560px, 100vw" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--mist">
+        <div className="wrap">
+          <span className="eyebrow" data-reveal>What your floor can show</span>
+          <h2 className="mega" data-reveal>One floor. <em>Many moods.</em></h2>
+          <div className="grid grid--2" data-reveal-group style={{ marginTop: "2rem" }}>
+            {looks.map((l) => (
+              <article className="card" key={l.t} data-tilt>
+                <Image className="card__img" src={byName(l.img).src} alt={byName(l.img).alt} width={byName(l.img).width} height={byName(l.img).height} sizes="(min-width: 760px) 560px, 100vw" />
+                <div className="card__body"><h3>{l.t}</h3><p>{l.d}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--dark section--glow">
+        <div className="wrap split">
+          <div>
+            <span className="eyebrow" data-reveal>Watch a real one</span>
+            <h2 className="mega" data-reveal>A welcome floor, <em>live at a wedding.</em></h2>
+            <ol className="flow" data-reveal-group>
+              {setup.map((x) => (<li key={x.t}><div><h3>{x.t}</h3><p>{x.d}</p></div></li>))}
+            </ol>
+          </div>
+          <div data-reveal="scale">
+            <LoopVideo src="/video/welcome-floor.mp4" poster="/images/posters/welcome-floor.jpg" ratio="16 / 9" caption="Welcome floor at a wedding entrance" />
           </div>
         </div>
       </section>

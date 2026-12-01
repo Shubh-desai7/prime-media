@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
+import LoopVideo from "@/components/LoopVideo";
 import KeepsakeBuilder from "@/components/KeepsakeBuilder";
 import { byName, photos } from "@/lib/photos";
 
@@ -13,7 +14,14 @@ export const metadata: Metadata = {
     "A photobooth where every guest takes the night home. Customised printed keepsakes in paper, wooden and non-frame formats, plus digital copies on email and WhatsApp. Weddings across Gujarat and Maharashtra.",
 };
 
-const hero = byName("booth-event");
+const hero = byName("booth-curtain");
+
+const flow = [
+  { t: "Step up to the booth", d: "A large touchscreen in a stage-style frame invites guests in." },
+  { t: "Add your details", d: "Guests can type their name and email on the screen for their digital copy, or skip." },
+  { t: "Pose and smile", d: "The booth counts down and takes the photo, with a frame and theme shaped around your event." },
+  { t: "Take it home", d: "A printed keepsake in hand, and a digital copy by email and WhatsApp." },
+];
 const booth = photos.filter((p) => p.tag === "booth");
 
 const faqs = [
@@ -43,6 +51,21 @@ export default function MagixPixPage() {
         }
       />
       <div className="beam" aria-hidden />
+
+      <section className="section section--dark section--glow">
+        <div className="wrap split">
+          <div data-reveal="scale">
+            <LoopVideo className="lv--phone lv--small" src="/video/booth-demo.mp4" poster="/images/posters/booth-demo.jpg" ratio="4 / 3" caption="A guest using MagixPix at an event" />
+          </div>
+          <div>
+            <span className="eyebrow" data-reveal>How a guest uses it</span>
+            <h2 className="mega" data-reveal>Four easy steps. <em>One keepsake.</em></h2>
+            <ol className="flow" data-reveal-group>
+              {flow.map((x) => (<li key={x.t}><div><h3>{x.t}</h3><p>{x.d}</p></div></li>))}
+            </ol>
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap split split--rev">

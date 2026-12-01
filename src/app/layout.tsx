@@ -29,10 +29,23 @@ export const viewport: Viewport = {
   themeColor: "#150033",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Prime Media",
+  description: "Interactive floor projection and MagixPix photobooth for weddings and events across Gujarat and Maharashtra.",
+  telephone: site.phones.map((p) => p.tel),
+  email: site.email,
+  url: site.url,
+  address: { "@type": "PostalAddress", streetAddress: `${site.address.line1}, Halar Road`, addressLocality: "Valsad", postalCode: "396001", addressRegion: "Gujarat", addressCountry: "IN" },
+  areaServed: ["Gujarat", "Maharashtra"],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a className="skip" href="#main">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

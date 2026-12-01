@@ -5,7 +5,12 @@ export const site = {
   tagline: "Your Idea on Our Media",
   promise: "Make your event worth remembering.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://primemedia.example",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
+  // Default comes from the client-shared reference site and the company deck (+91 98984 45164). Verify with the client; env var overrides it.
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919898445164",
+  phones: [
+    { display: "+91 98984 45164", tel: "+919898445164" },
+    { display: "+91 99044 45164", tel: "+919904445164" },
+  ],
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "primemedia@live.com",
   facebook: "https://www.facebook.com/primemedia6/",
   address: {
@@ -13,9 +18,11 @@ export const site = {
     line2: "Halar Road, Valsad 396001, Gujarat",
   },
   proof: "50+ weddings across Gujarat & Maharashtra",
+  // MagixPix and the floor engine are product names of their respective owners; keep this attribution in the footer.
+  trademark: "MagixPix and other product names are trademarks of their respective owners.",
 } as const;
 
-/** Build a WhatsApp click-to-chat link. Falls back to the number picker if no number is configured. */
+/** Build a WhatsApp click-to-chat link. Falls back to the number picker only if the number is cleared. */
 export function whatsappLink(text: string): string {
   const base = site.whatsapp ? `https://wa.me/${site.whatsapp}` : "https://wa.me/";
   return `${base}?text=${encodeURIComponent(text)}`;

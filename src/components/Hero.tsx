@@ -17,15 +17,27 @@ type Props = {
   compact?: boolean;
   /** Optional photo shown dimly behind the floor. */
   bg?: string;
+  /** Optional looping clip behind the floor (own event footage). The poster shows for reduced-motion users. */
+  video?: { src: string; poster: string };
 };
 
 /**
  * Hero whose background IS the interactive floor: electric tiles light up under the cursor or finger,
  * the headline slams in word by word, and floating photos drift with the pointer.
  */
-export default function Hero({ eyebrow, words, lead, actions, aside, foot, compact, bg }: Props) {
+export default function Hero({ eyebrow, words, lead, actions, aside, foot, compact, bg, video }: Props) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const clip = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = clip.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.play().catch(() => {});
+    const onVis = () => (document.hidden ? v.pause() : v.play().catch(() => {}));
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
 
   useEffect(() => {
     const c = canvas.current, r = root.current;
@@ -98,7 +110,8 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
 
   return (
     <section ref={root} className={`hero hero--electric${compact ? " hero--compact" : ""}`}>
-      {bg && <Image className="hero__bg" src={bg} alt="" fill priority sizes="100vw" />}
+      {video && <video ref={clip} className="hero__video" src={video.src} poster={video.poster} muted loop playsInline preload="auto" aria-hidden />}
+      {bg && !video && <Image className="hero__bg" src={bg} alt="" fill priority sizes="100vw" />}
       <canvas ref={canvas} className="hero__floor" aria-hidden />
       <div className="hero__vignette" aria-hidden />
       <div className="wrap hero__content">
