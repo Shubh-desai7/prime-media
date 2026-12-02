@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Marketing and lead-generation website for **Prime Media** (Valsad, Gujarat), an event-experience company. **Scope is two services only: Floor Projection and the MagixPix Photobooth.** Their other legacy products (Prime Touch, Virtual DJ, Jumpido, Home Automation, AR) are deliberately parked. Do not add them unless asked.
+Marketing and lead-generation website for **Prime Media** (Valsad, Gujarat), an event-experience company, written for **event management teams and companies**. **Scope is five solutions: MagixPix photo booth, Floor projection, Gobo lens projection, 3D fan and Projection mapping** (single source: `src/lib/solutions.ts`). Their other legacy products (Prime Touch, Virtual DJ, Jumpido, Home Automation, AR, fog screen) are deliberately parked. Do not add them unless asked. **Phase 1 is built** (8 pages below); phase 2 (gobo, 3D fan and mapping pages, the corporate/brand path, privacy) is not, and those solutions link to a pre-filled WhatsApp chat instead of a page.
 
 Next.js 16 (App Router, React 19, TypeScript) with plain CSS and **GSAP** (`gsap`, `@gsap/react`, ScrollTrigger) for motion, deployed on **Vercel**. There is no database and no backend.
 
@@ -24,8 +24,9 @@ There is no test suite.
 
 These come from the client and are easy to break by accident. Details live in the private docs repo (see "Private docs" below).
 
-- **Rented service, not a product.** Prime Media brings, sets up and runs the experience for the booked time. Never use "buy", "Book a demo" or product/spec language (Kinect, sensors, and so on). The call to action is **"Check your date"** or **"Get a quote"**.
+- **Mostly rented; some can be sold.** Prime Media brings, sets up and runs the experience for the booked time. Gobo lens projection and the 3D fan can also be sold; permanent setups can be done if needed. Never use "Book a demo" or product/spec language (Kinect, sensors, and so on). The call to action is **"Check your date"** or **"Get a quote"**.
 - **No prices anywhere on the site, and no pricing estimator.** Pricing is handled by the client's point of contact (POC).
+- **Gobo:** custom per event, at least a week lead time, static or rotating, usable anywhere, rented and sold (Prime does the one-time setup when sold).
 - **Photobooth:** printed copies (different paper types, wooden frame and non-frame formats, customisable) **plus** digital copies by **email and WhatsApp only**.
 - **The website's reader is the event professional [Client]:** event management teams and companies (wedding and social planners, corporate/BTL agencies, venue event teams), **not individual hosts or families**. Write for the person who buys on behalf of a client: logistics, reliability, client-ready proof. Hosts see only forwarded pages.
 - **Primary audience:** wedding and social-event planners, venues and event-company owners. Secondary: brands/BTL agencies, malls and play zones (permanent installs are "on request", not a listed offer).
@@ -44,7 +45,9 @@ These come from the client and are easy to break by accident. Details live in th
   - `EventsStrip.tsx`: pinned horizontal gallery on desktop (adds `.hs--live`), swipeable row on phones. `Marquee.tsx`: kinetic type band that reacts to scroll velocity.
   - `Interactions.tsx`: site-wide layer driven by data attributes in server-rendered pages: `data-reveal`, `data-reveal-group`, `data-magnetic`, `data-tilt`, `data-cursor="Label"`, plus the glow cursor. **Render `<Interactions />` as the last child inside every page, not in the layout**, otherwise it mutates elements before they hydrate and React logs a hydration mismatch.
 - **No server for forms.** `EnquiryForm` builds a message and opens `wa.me` with it (plus a `mailto:` fallback). `KeepsakeBuilder` (a client-side photo-keepsake preview) also links to WhatsApp. If a real backend or email service is added later, it should replace these two places only.
-- Pages: `/` (home), `/floor-projection`, `/magixpix`, `/gallery`, `/contact`. Shared client components are in `src/components/`.
+- **Pages (phase 1):** `/` (home), `/solutions` (hub), `/solutions/floor-projection`, `/solutions/magixpix`, `/weddings-and-social-events` (priority path), `/our-work`, `/how-we-work`, `/plan-your-event` (the brief; also "Contact"). Old URLs (`/floor-projection`, `/magixpix`, `/gallery`, `/contact`) redirect via `next.config.ts`. The full 13-page plan, page sections and journey live in `docs-private/SITE_DESIGN.md` and `docs-private/PAGE_DESIGN.md`.
+- **Event-team components:** `SolutionCards` (the five, data from `solutions.ts`), `SolutionFinder` (3 questions, then a suggested setup and a pre-filled WhatsApp), `LightsOff` (lit vs dark venue simulation: four of five solutions are made of light), `BriefForm` (brief to WhatsApp for the POC, mailto fallback), `ShareButton` ("Send to my client"), `MobileBar` (sticky WhatsApp and Call on phones; the floating WhatsApp button is desktop only).
+- **Honesty rules for solution content:** `solutions.ts` and the pages say "what we'll check with you" at the venue, never hard venue requirements, specs, sizes, distances or lead times that Prime has not confirmed. Solutions without our own footage show "Proof on request". Never call the 3D fan a "hologram".
 - All styling is in `src/app/globals.css` using the brand tokens at the top (violet `#5002B0`, lime `#A3FA04`, and so on). Class-based, mobile-first, no CSS framework.
 
 ## Testing motion
