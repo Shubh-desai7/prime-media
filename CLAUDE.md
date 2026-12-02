@@ -78,7 +78,7 @@ Import the repo in Vercel (framework auto-detected) and set these env vars. Each
 ## Known gaps
 
 - The default phone/WhatsApp numbers (+91 98984 45164, +91 99044 45164) come from the reference site and deck and still need client confirmation; the reply time is not yet supplied.
-- Guest consent for faces in the own wedding videos and photos; whether the client may use the "MagixPix" name publicly.
+- Guest consent for faces in the own wedding videos/photos is given, and the "MagixPix" name is cleared (client confirmed). Keep the footer attribution.
 - Own footage is low-resolution (the booth clip is 320×240). No testimonials yet.
 - No SVG or transparent logo yet.
 - Domain and Google Business Profile are not set up.
