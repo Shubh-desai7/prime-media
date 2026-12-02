@@ -34,7 +34,8 @@ export function mailtoLink(subject: string, body: string): string {
 }
 
 export const nav = [
-  { href: "/floor-projection", label: "Floor Projection" },
-  { href: "/magixpix", label: "MagixPix Photobooth" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/weddings-and-social-events", label: "Weddings & social" },
+  { href: "/our-work", label: "Our work" },
+  { href: "/how-we-work", label: "How we work" },
 ] as const;

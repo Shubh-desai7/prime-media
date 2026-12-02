@@ -120,8 +120,10 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
             <span className="eyebrow hero__eyebrow">{eyebrow}</span>
             <h1 className="hero__title" aria-label={words.map((w) => w.t).join(" ")}>
               {words.map((w, i) => (
-                <span className="w" key={i} aria-hidden>
-                  <span className={`wi${w.em ? " em" : ""}`}>{w.t}</span>
+                <span key={i}>
+                  <span className="w" aria-hidden>
+                    <span className={`wi${w.em ? " em" : ""}`}>{w.t}</span>
+                  </span>{" "}
                 </span>
               ))}
             </h1>

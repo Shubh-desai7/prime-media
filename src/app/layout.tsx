@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Raleway, Source_Sans_3 } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileBar from "@/components/MobileBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -12,11 +13,11 @@ const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"], weight
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Prime Media — Interactive Floor Projection & Photobooth for Weddings in Gujarat & Maharashtra",
+    default: "Prime Media: Interactive Experiences for Event Teams in Gujarat & Maharashtra",
     template: "%s | Prime Media",
   },
   description:
-    "Make your event worth remembering. Prime Media brings interactive floor projection and the MagixPix photobooth to weddings and social events across Gujarat and Maharashtra, with printed and digital keepsakes for every guest.",
+    "Interactive floor projection, MagixPix photo booth, gobo lens projection, 3D fan and projection mapping for event management teams. Brought, set up and run by Prime Media across Gujarat and Maharashtra.",
   openGraph: {
     type: "website",
     siteName: "Prime Media",
@@ -33,7 +34,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Prime Media",
-  description: "Interactive floor projection and MagixPix photobooth for weddings and events across Gujarat and Maharashtra.",
+  description: "Interactive floor projection, MagixPix photo booth, gobo lens projection, 3D fan and projection mapping for event teams across Gujarat and Maharashtra.",
   telephone: site.phones.map((p) => p.tel),
   email: site.email,
   url: site.url,
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <MobileBar />
       </body>
     </html>
   );

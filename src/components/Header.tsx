@@ -22,7 +22,7 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <Link className="btn btn--lime" href="/contact">Check your date</Link>
+          <Link className="btn btn--lime" href="/plan-your-event">Check your date</Link>
         </nav>
         <button className="burger" aria-label="Menu" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
           <span />
@@ -32,7 +32,7 @@ export default function Header() {
         {nav.map((n) => (
           <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</Link>
         ))}
-        <Link className="btn btn--lime" href="/contact" onClick={() => setOpen(false)}>Check your date</Link>
+        <Link className="btn btn--lime" href="/plan-your-event" onClick={() => setOpen(false)}>Check your date</Link>
       </nav>
     </header>
   );

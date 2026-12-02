@@ -1,12 +1,13 @@
-import Interactions from "@/components/Interactions";
 import Image from "next/image";
 import Link from "next/link";
 import EventsStrip from "@/components/EventsStrip";
-import FloorDemo from "@/components/FloorDemo";
-import Hero from "@/components/Hero";
-import KeepsakeBuilder from "@/components/KeepsakeBuilder";
-import Marquee from "@/components/Marquee";
 import Faq from "@/components/Faq";
+import Hero from "@/components/Hero";
+import Interactions from "@/components/Interactions";
+import LightsOff from "@/components/LightsOff";
+import Marquee from "@/components/Marquee";
+import SolutionCards from "@/components/SolutionCards";
+import SolutionFinder from "@/components/SolutionFinder";
 import Story from "@/components/Story";
 import { byName } from "@/lib/photos";
 import { site } from "@/lib/site";
@@ -15,40 +16,41 @@ const polA = byName("entrance-crowd");
 const polB = byName("prints-red");
 const polC = byName("friends");
 
-const faqs = [
-  { q: "Which occasions do you work with?", a: "Weddings and receptions, sangeet and other pre-wedding functions, birthdays and anniversaries, brand launches, mall events and private parties." },
-  { q: "Can the floor and the prints carry our names and theme?", a: "Yes. Welcome messages, floor effects, photo frames and the printed keepsake can be customised with your names, colours and message." },
-  { q: "What do you need at the venue?", a: "Our team checks the venue in advance and tells you exactly what is needed. We handle the setup and testing." },
-  { q: "Which areas do you cover?", a: "Across Gujarat and Maharashtra, and we have delivered 50+ weddings in both states. Tell us your city and we will confirm availability." },
-  { q: "How early should we book?", a: "As early as you can, especially in wedding season, so we can reserve your date and prepare your content." },
-  { q: "How do digital copies reach guests?", a: "By email and WhatsApp, alongside the printed keepsake." },
-];
+const words = [{ t: "Make" }, { t: "your" }, { t: "clients'" }, { t: "events" }, { t: "worth", em: true }, { t: "remembering.", em: true }];
 
-const words = [{ t: "Make" }, { t: "your" }, { t: "event" }, { t: "worth", em: true }, { t: "remembering.", em: true }];
+const faqs = [
+  { q: "Which events and solutions do you cover?", a: "Weddings and social events, corporate and brand events, malls, showrooms and exhibitions. Our five solutions are floor projection, MagixPix photo booth, gobo lens projection, 3D fan and projection mapping." },
+  { q: "What do you check at the venue?", a: "We check the lighting and time of day, power, mounting or rigging, the floor or wall surface, and setup time. Tell us your venue and we will advise on what will look best." },
+  { q: "How early should we book?", a: "As early as you can, especially in wedding season. A custom gobo needs at least a week, and projection mapping needs the most lead time, so talk to us early." },
+  { q: "Can the experience carry our client's names, theme or logo?", a: "Yes. Welcome messages, floor effects, photo frames, gobos and content can be customised with names, colours, themes and logos." },
+  { q: "Are these rented or sold?", a: "Mostly rented, set up and run by our crew. Gobo projection and the 3D fan can also be sold. Permanent setups can be done if needed. Ask the team." },
+  { q: "How do digital copies reach guests?", a: "By email and WhatsApp, alongside the printed keepsake from MagixPix." },
+  { q: "Where do you work?", a: "Across Gujarat and Maharashtra, and we have delivered 50+ weddings in both states. Tell us your city and we will confirm." },
+];
 
 export default function Home() {
   return (
     <>
       <Hero
         video={{ src: "/video/hero.mp4", poster: "/images/posters/hero.jpg" }}
-        eyebrow="Interactive floor projection + photobooth · Gujarat & Maharashtra"
+        eyebrow="Interactive experiences for event teams · Gujarat & Maharashtra"
         words={words}
-        lead="We bring a floor that lights up under your guests' feet and a photobooth that sends everyone home with a printed keepsake. We set up and run both, for weddings and social events."
+        lead="Floor projection, photo booths, gobo lighting, 3D fans and projection mapping, brought, set up and run by our crew. One point of contact, from your brief to the last guest."
         actions={
           <>
-            <Link className="btn btn--lime" href="/contact" data-magnetic>Check your date</Link>
-            <a className="btn btn--ghost" href="#story" data-magnetic>Watch it unfold ↓</a>
+            <Link className="btn btn--lime" href="/plan-your-event" data-magnetic>Check your date</Link>
+            <Link className="btn btn--ghost" href="/our-work" data-magnetic>See our work</Link>
           </>
         }
         aside={
           <>
             <figure className="polaroid polaroid--a" data-depth="40">
               <Image src={polA.src} alt="" width={polA.width} height={polA.height} sizes="320px" priority />
-              <figcaption>The floor reacts</figcaption>
+              <figcaption>Floor projection</figcaption>
             </figure>
             <figure className="polaroid polaroid--b" data-depth="70">
               <Image src={polB.src} alt="" width={polB.width} height={polB.height} sizes="320px" priority />
-              <figcaption>The keepsake</figcaption>
+              <figcaption>MagixPix prints</figcaption>
             </figure>
             <figure className="polaroid polaroid--c" data-depth="25">
               <Image src={polC.src} alt="" width={polC.width} height={polC.height} sizes="220px" />
@@ -58,52 +60,57 @@ export default function Home() {
         foot={
           <>
             <span><b data-count="50">50</b>+ weddings across Gujarat &amp; Maharashtra</span>
-            <span>Printed + digital copies</span>
+            <span>Five experiences, one crew</span>
             <span>We bring, set up &amp; run it</span>
           </>
         }
       />
       <div className="beam" aria-hidden />
 
-      <Marquee items={["Weddings", "Sangeet nights", "Receptions", "Birthdays", "Anniversaries", "Brand launches", "Mall events", "Take it home"]} />
-
-      {/* Positioning */}
-      <section className="section section--dark section--glow" id="what">
+      <section className="section section--dark section--glow">
         <div className="wrap">
-          <span className="eyebrow" data-reveal>What Prime Media is</span>
-          <h2 className="mega" data-reveal>
-            Interactive experiences for weddings &amp; events. <em>Rented, set up and run by us.</em>
-          </h2>
-          <div className="grid grid--3 pos" data-reveal-group>
-            <article className="pcard" data-tilt>
-              <b>01</b>
-              <span className="tag tag--dark">Worth remembering</span>
-              <h3>The Floor</h3>
-              <p>Interactive floor projection. Guests step, and the floor reacts with light, petals and your welcome message.</p>
-              <Link href="/floor-projection" data-magnetic>Explore the floor →</Link>
-            </article>
-            <article className="pcard" data-tilt>
-              <b>02</b>
-              <span className="tag tag--dark">Take something home</span>
-              <h3>The Booth</h3>
-              <p>MagixPix photobooth. Printed keepsakes in paper, wooden and non-frame formats, plus digital copies by email and WhatsApp.</p>
-              <Link href="/magixpix" data-magnetic>Explore the booth →</Link>
-            </article>
-            <article className="pcard" data-tilt>
-              <b>03</b>
-              <span className="tag tag--dark">Nothing to manage</span>
-              <h3>The Team</h3>
-              <p>We bring, set up and operate everything for the time you book, with one point of contact looking after your event.</p>
-              <Link href="/contact" data-magnetic>Check your date →</Link>
-            </article>
+          <span className="eyebrow" data-reveal>Start with your event</span>
+          <h2 className="mega" data-reveal>What are you <em>planning?</em></h2>
+          <div className="paths" style={{ marginTop: "2rem" }} data-reveal-group>
+            <Link className="path path--first" href="/weddings-and-social-events" data-tilt data-cursor="Explore">
+              <Image src={byName("welcome-sign").src} alt="" width={1400} height={1046} sizes="(min-width: 860px) 640px, 100vw" />
+              <div className="path__in">
+                <span className="tag tag--dark">Priority path</span>
+                <h3>Weddings &amp; social events</h3>
+                <p>Entrances, receptions, sangeet and parties: the moments your wedding clients talk about.</p>
+                <span className="sc__go">See the wedding moments →</span>
+              </div>
+            </Link>
+            <Link className="path" href="/plan-your-event" data-tilt data-cursor="Brief us">
+              <Image src={byName("booth-stage").src} alt="" width={1400} height={1046} sizes="(min-width: 860px) 440px, 100vw" />
+              <div className="path__in">
+                <span className="tag tag--dark">Brands, venues, malls</span>
+                <h3>Corporate, brand &amp; venue events</h3>
+                <p>Launches, activations, showrooms and exhibitions. Permanent setups can be done if needed.</p>
+                <span className="sc__go">Share your brief →</span>
+              </div>
+            </Link>
           </div>
-          <div className="built" data-reveal>
-            <span>Built for</span>
-            <b>Wedding &amp; event planners</b>
-            <b>Venues &amp; banquet halls</b>
-            <b>Families &amp; hosts</b>
-            <em>Also: brands · malls · play zones</em>
-          </div>
+        </div>
+      </section>
+
+      <Marquee items={["Weddings", "Sangeet nights", "Receptions", "Corporate launches", "Brand activations", "Mall events", "Exhibitions", "Take it home"]} />
+
+      <section className="section section--dark section--glow">
+        <div className="wrap">
+          <span className="eyebrow" data-reveal>Five experiences</span>
+          <h2 className="mega" data-reveal>One crew. <em>Five ways to wow.</em></h2>
+          <p className="lead" data-reveal>Each one is brought, set up and run by us. Mix them into a single plan for your client.</p>
+          <div style={{ marginTop: "2rem" }}><SolutionCards compact /></div>
+          <div className="btn-row"><Link className="btn btn--lime" href="/solutions" data-magnetic>Compare all five</Link></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap" style={{ maxWidth: 900 }}>
+          <span className="eyebrow" data-reveal>Not sure which fits?</span>
+          <h2 className="mega" data-reveal>Answer three questions. <em>Get a setup.</em></h2>
+          <div style={{ marginTop: "1.6rem" }} data-reveal><SolutionFinder /></div>
         </div>
       </section>
 
@@ -112,77 +119,61 @@ export default function Home() {
       </div>
 
       <section className="section section--dark section--glow">
-        <div className="wrap split">
-          <div>
-            <span className="eyebrow" data-reveal>Try the floor</span>
-            <h2 className="mega" data-reveal>Don&apos;t take our word. <em>Step on it.</em></h2>
-            <p className="lead" data-reveal>A small preview of how an interactive floor responds. At your event it is projected onto the real floor at your venue.</p>
-            <ul className="checks" data-reveal>
-              <li>Works on entrances, aisles and dance floors</li>
-              <li>Welcome messages, patterns and effects matched to your theme</li>
-              <li>Our team sets it up and runs it for the time you book</li>
-            </ul>
-            <div className="btn-row" data-reveal><Link className="btn btn--lime" href="/floor-projection" data-magnetic>See it at real events</Link></div>
-          </div>
-          <div data-reveal="scale"><FloorDemo /></div>
+        <div className="wrap" style={{ maxWidth: 980 }}>
+          <span className="eyebrow" data-reveal>Why we ask about your venue</span>
+          <h2 className="mega" data-reveal>Light-based experiences <em>shine in the dark.</em></h2>
+          <p className="lead" data-reveal>Four of our five are made of light. Flip the switch to see why the venue&apos;s lighting and the time of day matter.</p>
+          <div style={{ marginTop: "1.6rem" }} data-reveal="scale"><LightsOff /></div>
         </div>
       </section>
 
-      <section className="section section--mist">
+      <section className="section">
         <div className="wrap">
-          <span className="eyebrow" data-reveal>Design your keepsake</span>
-          <h2 className="mega" data-reveal>Put your names <em>on the night.</em></h2>
-          <p className="lead" style={{ marginBottom: "2rem" }} data-reveal>Add your names and date, pick a frame and a print style, and see what guests could take home.</p>
-          <div data-reveal><KeepsakeBuilder /></div>
+          <span className="eyebrow" data-reveal>How we work</span>
+          <h2 className="mega" data-reveal>From your brief <em>to the last guest.</em></h2>
+          <ol className="steps steps--4" data-reveal-group>
+            <li><h3>Share your idea</h3><p>Tell us the event, venue, city and date, on WhatsApp or the brief form.</p></li>
+            <li><h3>We design it</h3><p>We suggest the right setup, and our team builds the visuals with your client&apos;s names and theme.</p></li>
+            <li><h3>Setup &amp; testing</h3><p>We install, calibrate and test everything before guests arrive.</p></li>
+            <li><h3>We stay on site</h3><p>Our team runs it for the time you booked, so you can focus on the event.</p></li>
+          </ol>
+          <div className="btn-row"><Link className="btn btn--violet" href="/how-we-work" data-magnetic>See how we work</Link></div>
         </div>
       </section>
 
       <EventsStrip photos={["welcome-sign", "prints-frames", "polka-dots", "booth-curtain", "wedding-arch", "prints-red", "corridor", "booth-stage"].map(byName)} />
 
-      <section className="section">
-        <div className="wrap">
-          <span className="eyebrow" data-reveal>How it works</span>
-          <h2 className="mega" data-reveal>From first message <em>to last dance.</em></h2>
-          <ol className="steps steps--4" data-reveal-group>
-            <li><h3>Share your idea</h3><p>Tell us the occasion, venue, city and date, on WhatsApp or the form.</p></li>
-            <li><h3>We design it</h3><p>We suggest the right setup, and our team builds the visuals with your names and theme.</p></li>
-            <li><h3>Setup &amp; testing</h3><p>We install, calibrate and test everything before your guests arrive.</p></li>
-            <li><h3>We stay on site</h3><p>Our team runs it for the time you booked, so you can enjoy your event.</p></li>
-          </ol>
+      <section className="section section--mist">
+        <div className="wrap grid grid--2" data-reveal-group>
+          <div className="card" data-tilt><div className="card__body">
+            <span className="tag">For event teams &amp; partners</span>
+            <h3>Add an experience to your packages.</h3>
+            <p>Event companies and venue teams: build these into your client proposals. We handle the setup and the crew. Talk to us about partnering.</p>
+            <Link className="btn btn--violet" href="/plan-your-event" data-magnetic>Talk to our team</Link>
+          </div></div>
+          <div className="card" data-tilt><div className="card__body">
+            <span className="tag">Permanent setups</span>
+            <h3>Need it every day, not just one night?</h3>
+            <p>Shop fronts, malls, showrooms and lobbies: permanent setups can be done if needed. Tell us about the space.</p>
+            <Link className="btn btn--violet" href="/plan-your-event" data-magnetic>Tell us your space</Link>
+          </div></div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap" style={{ maxWidth: 820 }}>
           <span className="eyebrow" data-reveal>Good to know</span>
-          <h2 className="mega" data-reveal>Questions <em>we hear often.</em></h2>
+          <h2 className="mega" data-reveal>Questions <em>event teams ask.</em></h2>
           <div data-reveal><Faq items={faqs} /></div>
-        </div>
-      </section>
-
-      <section className="section section--mist">
-        <div className="wrap grid grid--2" data-reveal-group>
-          <div className="card" data-tilt><div className="card__body">
-            <span className="tag">For planners &amp; venues</span>
-            <h3>Something extra your clients will remember.</h3>
-            <p>Event-company owners and venues: add a guest attraction to your packages and give clients a story to tell. We handle setup and the crew.</p>
-            <Link className="btn btn--violet" href="/contact" data-magnetic>Talk to our team</Link>
-          </div></div>
-          <div className="card" data-tilt><div className="card__body">
-            <span className="tag">Brands, malls &amp; play zones</span>
-            <h3>Launches, activations and attractions.</h3>
-            <p>The same experiences work for brand events, malls and kids&apos; play zones. Longer or repeat setups are possible on request.</p>
-            <Link className="btn btn--violet" href="/contact" data-magnetic>Tell us your idea</Link>
-          </div></div>
         </div>
       </section>
 
       <section className="section section--dark section--glow final">
         <div className="wrap center">
-          <h2 className="mega" data-reveal>Is your date <em>still free?</em></h2>
-          <p className="lead center" data-reveal>{site.proof}. Tell us your occasion and date, and our team will get back to you on WhatsApp or email.</p>
+          <h2 className="mega" data-reveal>Is your client&apos;s date <em>still free?</em></h2>
+          <p className="lead center" data-reveal>{site.proof}. Tell us the event and date, and our team will get back to you on WhatsApp or email.</p>
           <div className="btn-row" style={{ justifyContent: "center" }} data-reveal>
-            <Link className="btn btn--lime btn--xl" href="/contact" data-magnetic>Check your date</Link>
+            <Link className="btn btn--lime btn--xl" href="/plan-your-event" data-magnetic>Check your date</Link>
             <a className="btn btn--ghost btn--xl" href={`tel:${site.phones[0].tel}`} data-magnetic>Call {site.phones[0].display}</a>
           </div>
         </div>

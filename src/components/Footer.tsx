@@ -12,7 +12,7 @@ export default function Footer() {
             <span className="footer__logo">
               <Image src="/logo-sm.png" alt="Prime Media" width={360} height={172} />
             </span>
-            <p>{site.promise} Interactive floor projection and the MagixPix photobooth for weddings and social events across Gujarat and Maharashtra.</p>
+            <p>Make your clients&apos; events worth remembering. Interactive experiences for event teams across Gujarat and Maharashtra: floor projection, MagixPix photo booth, gobo lens projection, 3D fan and projection mapping.</p>
           </div>
           <div>
             <h4>Explore</h4>
@@ -21,12 +21,13 @@ export default function Footer() {
               {nav.map((n) => (
                 <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
               ))}
-              <li><Link href="/contact">Check your date</Link></li>
+              <li><Link href="/plan-your-event">Check your date</Link></li>
             </ul>
           </div>
           <div>
             <h4>Get in touch</h4>
             <ul>
+              <li>Point of contact: {site.poc.name}</li>
               {site.phones.map((p) => (
                 <li key={p.tel}><a href={`tel:${p.tel}`}>{p.display}</a></li>
               ))}
