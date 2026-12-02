@@ -27,6 +27,7 @@ These come from the client and are easy to break by accident. Details live in th
 - **Rented service, not a product.** Prime Media brings, sets up and runs the experience for the booked time. Never use "buy", "Book a demo" or product/spec language (Kinect, sensors, and so on). The call to action is **"Check your date"** or **"Get a quote"**.
 - **No prices anywhere on the site, and no pricing estimator.** Pricing is handled by the client's point of contact (POC).
 - **Photobooth:** printed copies (different paper types, wooden frame and non-frame formats, customisable) **plus** digital copies by **email and WhatsApp only**.
+- **The website's reader is the event professional [Client]:** event management teams and companies (wedding and social planners, corporate/BTL agencies, venue event teams), **not individual hosts or families**. Write for the person who buys on behalf of a client: logistics, reliability, client-ready proof. Hosts see only forwarded pages.
 - **Primary audience:** wedding and social-event planners, venues and event-company owners. Secondary: brands/BTL agencies, malls and play zones (permanent installs are "on request", not a listed offer).
 - **Proof claim:** "50+ weddings across Gujarat & Maharashtra" (`site.proof`). Don't invent other statistics, client names or testimonials.
 - Only show floor effects that appear in the supplied photos (welcome message with petals, patterns, sunflowers). The floor demo's "Ripples / Petals / Sparkles" are a visual preview, not a product list.
