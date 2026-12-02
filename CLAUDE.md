@@ -33,7 +33,7 @@ These come from the client and are easy to break by accident. Details live in th
 
 ## Architecture
 
-- `src/lib/site.ts`: the single source for contact details (phones, WhatsApp, email, address), the proof line, the trademark line, nav items and the `whatsappLink()` / `mailtoLink()` helpers. Env vars override the defaults (see `.env.example`). The default WhatsApp number comes from the client-shared reference site and deck and is **unverified**.
+- `src/lib/site.ts`: the single source for contact details (phones, WhatsApp, email, address), the proof line, the trademark line, nav items and the `whatsappLink()` / `mailtoLink()` helpers. Env vars override the defaults (see `.env.example`). The POC is Pragnesh Desai and the WhatsApp/POC number +91 98984 45164 is **confirmed by the client**.
 - `public/video/`: three silent clips of Prime's **own** events (`hero.mp4` home hero, `welcome-floor.mp4`, `booth-demo.mp4`) with posters in `public/images/posters/`. `LoopVideo.tsx` plays them only while on screen and never autoplays under reduced motion; `Hero.tsx` takes a `video` prop. **Only add footage that is cleared in the private product notes; do not add other videos from the client's folder.**
 - `src/lib/photos.ts`: the photo registry (`photos`, `byName`). Images live in `public/images/{floor,booth}/`, resized from the client's originals. Add photos here so the gallery and pages pick them up.
 - `src/lib/floorRipple.ts`: **framework-free canvas engine** for the interactive floor. Themes: `tiles` (electric dance-floor tiles that light under the pointer, the hero default), `ripples`, `petals`, `sparkles`. `FloorDemo.tsx` and `Hero.tsx` only mount and unmount it. Keep animation logic in the lib file, not in React state. It pauses when the tab is hidden and honours `prefers-reduced-motion`.
@@ -77,7 +77,7 @@ Import the repo in Vercel (framework auto-detected) and set these env vars. Each
 
 ## Known gaps
 
-- The default phone/WhatsApp numbers (+91 98984 45164, +91 99044 45164) come from the reference site and deck and still need client confirmation; the reply time is not yet supplied.
+- The second phone number (+91 99044 45164) comes from the old site and reference, and is not separately confirmed. No reply-time promise, partner programme, or spec sizes/distances (3D fan sizes, gobo throw distance) exist: **the site must not invent them; it tells visitors to reach out to the team for these.**
 - Guest consent for faces in the own wedding videos/photos is given, and the "MagixPix" name is cleared (client confirmed). Keep the footer attribution.
 - Own footage is low-resolution (the booth clip is 320×240). No testimonials yet.
 - No SVG or transparent logo yet.

@@ -30,6 +30,7 @@ export default function ContactPage() {
               <a className="btn btn--violet" href={`mailto:${site.email}`}>Email us</a>
             </div>
             <h3 style={{ marginTop: "2.5rem" }}>Call</h3>
+            <p className="note" style={{ margin: 0 }}>Speak to {site.poc.name}, our point of contact.</p>
             <p className="callrow">
               {site.phones.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`}>{p.display}</a>

@@ -5,7 +5,8 @@ export const site = {
   tagline: "Your Idea on Our Media",
   promise: "Make your event worth remembering.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://primemedia.example",
-  // Default comes from the client-shared reference site and the company deck (+91 98984 45164). Verify with the client; env var overrides it.
+  // The POC number +91 98984 45164 is confirmed by the client. The env var overrides it if the POC changes.
+  poc: { name: "Pragnesh Desai", role: "Point of contact" },
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919898445164",
   phones: [
     { display: "+91 98984 45164", tel: "+919898445164" },
