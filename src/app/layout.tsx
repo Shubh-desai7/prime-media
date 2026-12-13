@@ -3,7 +3,9 @@ import { Raleway, Source_Sans_3 } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
+import BackToTop from "@/components/BackToTop";
 import ScrollProgress from "@/components/ScrollProgress";
+import Smoother from "@/components/Smoother";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -51,8 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip" href="#main">Skip to content</a>
         <ScrollProgress />
         <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <Smoother>
+          <main id="main">{children}</main>
+          <Footer />
+        </Smoother>
+        <BackToTop />
         <WhatsAppButton />
         <MobileBar />
       </body>

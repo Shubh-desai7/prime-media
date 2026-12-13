@@ -51,9 +51,8 @@ export default function Motif({ kind }: { kind: "gobo" | "fan" | "mapping" }) {
       }
       // mapping: the outline draws itself when it scrolls into view
       const edge = svg.querySelector<SVGGeometryElement>(".edge");
-      const len = edge?.getTotalLength() ?? 0;
       if (edge) {
-        gsap.fromTo(edge, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", scrollTrigger: { trigger: svg, start: "top 80%", once: true } });
+        gsap.fromTo(edge, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.8, ease: "power2.inOut", scrollTrigger: { trigger: svg, start: "top 80%", once: true } });
         gsap.from(".win", { opacity: 0, duration: 0.6, stagger: 0.15, delay: 1.1, scrollTrigger: { trigger: svg, start: "top 80%", once: true } });
       }
     });

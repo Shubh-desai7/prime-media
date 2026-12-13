@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { jumpTo } from "@/lib/scroll";
 
@@ -17,6 +18,8 @@ const SECTIONS: [string, string][] = [
 /** A small side index for the long home page: shows where you are and jumps to any section. Desktop only. */
 export default function SectionDots() {
   const [active, setActive] = useState(0);
+  // False on the server and during hydration, true afterwards: the portal only exists in the browser.
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   useGSAP(() => {
     SECTIONS.forEach(([id], i) => {
@@ -26,7 +29,9 @@ export default function SectionDots() {
     });
   });
 
-  return (
+  if (!mounted) return null;
+  // Portaled to <body>: a fixed element inside the smooth-scroll content would be moved by its transform.
+  return createPortal(
     <nav className="dots" aria-label="Sections of this page">
       <ol>
         {SECTIONS.map(([id, label], i) => (
@@ -38,6 +43,7 @@ export default function SectionDots() {
           </li>
         ))}
       </ol>
-    </nav>
+    </nav>,
+    document.body,
   );
 }

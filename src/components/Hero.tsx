@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { ReactNode, useEffect, useRef } from "react";
 import { initFloor } from "@/lib/floorRipple";
-import { Draggable, MOTION_OK, gsap, useGSAP } from "@/lib/gsap";
+import { Draggable, MOTION_OK, STAGE_QUERY, gsap, useGSAP } from "@/lib/gsap";
+import { jumpTo } from "@/lib/scroll";
 
 type Word = { t: string; em?: boolean };
 
@@ -90,14 +91,25 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
         return () => drags.forEach((d) => d.kill());
       });
 
-      // Scroll-away: content drifts up and the floor dims as you leave the hero.
+      // Pin + scrub (desktop home hero): the hero holds for a moment while the footage zooms and the photo stack settles.
+      mm.add(STAGE_QUERY, () => {
+        if (compact) return;
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: root.current, start: "top 65px", end: "+=70%", pin: true, scrub: 0.8, anticipatePin: 1 },
+        });
+        tl.to(".hero__video, .hero__floor, .hero__bg", { scale: 1.18 }, 0)
+          .to(".hero__title", { scale: 0.93, transformOrigin: "left center" }, 0)
+          .to(".hero__lead", { opacity: 0.55 }, 0)
+          .to(".hero__aside", { scale: 1.07, rotate: 2 }, 0)
+          .to(".hero__cue", { autoAlpha: 0 }, 0);
+      });
+      // Everywhere else (and compact heroes): no pin, a gentle scroll-away.
       mm.add(MOTION_OK, () => {
+        if (window.matchMedia(STAGE_QUERY).matches && !compact) return;
         const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
         gsap.to(".hero__content", { yPercent: -10, autoAlpha: 0.15, ease: "none", scrollTrigger: st });
-        // The footage slowly pushes in, the photo stack drifts upward faster than the page, the cue fades.
         gsap.fromTo(".hero__video, .hero__floor, .hero__bg", { scale: 1 }, { scale: 1.12, ease: "none", scrollTrigger: st });
-        gsap.to(".hero__aside", { yPercent: -22, ease: "none", scrollTrigger: st });
-        gsap.to(".hero__cue", { autoAlpha: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "+=240", scrub: true } });
       });
 
       return () => mm.revert();
@@ -112,7 +124,7 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
       <canvas ref={canvas} className="hero__floor" aria-hidden />
       <div className="hero__vignette" aria-hidden />
       {!compact && (
-        <button type="button" className="hero__cue" aria-label="Scroll down" onClick={() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" })}>
+        <button type="button" className="hero__cue" aria-label="Scroll down" onClick={() => jumpTo("s-plan", 70)}>
           <span>Scroll</span><i aria-hidden />
         </button>
       )}

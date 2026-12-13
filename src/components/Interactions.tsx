@@ -1,6 +1,6 @@
 "use client";
 
-import { FINE_POINTER, MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from "@/lib/gsap";
+import { FINE_POINTER, MOTION_OK, Observer, ScrollSmoother, ScrollTrigger, STAGE_QUERY, SplitText, gsap, useGSAP } from "@/lib/gsap";
 
 /**
  * Site-wide scroll and pointer layer. Pages stay server-rendered and opt in with data attributes:
@@ -8,6 +8,10 @@ import { FINE_POINTER, MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from
  *   data-reveal-group      reveal its direct children one after another
  *   data-wipe              a calm top-to-bottom wipe (photos, video)
  *   data-parallax          an image or video drifts slowly inside its frame as you scroll
+ *   data-speed="0.8"       ScrollSmoother parallax for a whole element (below 1 lags, above 1 runs ahead)
+ *   data-lag="0.4"         ScrollSmoother trailing: the element eases behind the scroll by that many seconds
+ *   data-zoom              scales up from 86% to 100% as it scrolls into view (scrubbed)
+ *   data-skew              the element leans a little in the direction and speed you scroll (Observer)
  *   data-magnetic          buttons and links lean gently toward the pointer
  *   data-tilt              cards tilt a few degrees toward the pointer
  * Headings with class "mega" rise line by line, and their highlighter marker draws itself.
@@ -59,9 +63,13 @@ export default function Interactions() {
         ScrollTrigger.addEventListener("refresh", sweep);
         const safety = window.setInterval(sweep, 1500);
 
+        // Sections inside a pinned [data-stage] are animated by the stage itself on tall desktop screens.
+        const stagePins = window.matchMedia(STAGE_QUERY).matches;
+
         // Single reveals
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
           if (el.classList.contains("mega")) return; // headings are handled below
+          if (stagePins && el.closest("[data-stage]")) return;
           const v = el.dataset.reveal;
           arm(
             el, el,
@@ -92,6 +100,11 @@ export default function Interactions() {
           });
         });
 
+        // Zoom: scales up as it scrolls into view, tied to the scrollbar
+        gsap.utils.toArray<HTMLElement>("[data-zoom]").forEach((el) => {
+          gsap.fromTo(el, { scale: 0.86, opacity: 0.5 }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 40%", scrub: true } });
+        });
+
         // Parallax: media drifts inside its frame
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
           const frame = el.parentElement;
@@ -100,7 +113,23 @@ export default function Interactions() {
           gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } });
         });
 
+        // ScrollSmoother effects for this page (data-speed, data-lag). No-op when smooth scrolling is off.
+        const smoother = ScrollSmoother.get();
+        const fx = smoother ? smoother.effects("[data-speed], [data-lag]") : [];
+
+        // Observer: reads wheel, touch and scroll deltas. Here it leans [data-skew] elements with scroll velocity, then eases back.
+        const leaners = gsap.utils.toArray<HTMLElement>("[data-skew]");
+        const observer = leaners.length
+          ? Observer.create({
+              target: window, type: "wheel,touch,scroll", tolerance: 4, onStopDelay: 0.12,
+              onChangeY: (self) => { gsap.to(leaners, { skewY: gsap.utils.clamp(-2.2, 2.2, self.velocityY / -280), duration: 0.3, overwrite: "auto" }); },
+              onStop: () => { gsap.to(leaners, { skewY: 0, duration: 0.7, ease: "power3.out", overwrite: "auto" }); },
+            })
+          : null;
+
         return () => {
+          observer?.kill();
+          fx.forEach((f) => f.kill());
           ScrollTrigger.removeEventListener("scrollEnd", sweep);
           ScrollTrigger.removeEventListener("refresh", sweep);
           window.clearInterval(safety);

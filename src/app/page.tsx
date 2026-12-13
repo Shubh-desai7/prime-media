@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import Faq from "@/components/Faq";
+import ExperienceStage from "@/components/ExperienceStage";
 import FloorBackdrop from "@/components/FloorBackdrop";
 import Hero from "@/components/Hero";
 import HowSteps from "@/components/HowSteps";
 import Interactions from "@/components/Interactions";
 import QuickConnect from "@/components/QuickConnect";
-import ShowcaseIndex from "@/components/ShowcaseIndex";
+import ReadingText from "@/components/ReadingText";
 import SectionDots from "@/components/SectionDots";
 import SolutionShowcase from "@/components/SolutionShowcase";
 import { byName } from "@/lib/photos";
@@ -82,18 +83,18 @@ export default function Home() {
           <span className="eyebrow" data-reveal>Start with your event</span>
           <h2 className="mega" data-reveal>What are you <em>planning?</em></h2>
           <div className="pcards" data-reveal-group>
-            <Link className="pcard2" href="/weddings-and-social-events">
+            <Link className="pcard2" href="/weddings-and-social-events" data-skew>
               <span className="pcard2__img"><Image src={byName("welcome-sign").src} alt="" width={1400} height={1046} sizes="(min-width: 820px) 640px, 100vw" data-parallax /></span>
-              <div className="pcard2__body">
+              <div className="pcard2__body" data-lag="0.3">
                 <span className="kicker">Our priority</span>
                 <h3>Weddings &amp; social events</h3>
                 <p>Entrances, receptions, sangeet and parties: the moments your wedding clients talk about.</p>
                 <span className="pcard2__go">See the wedding moments →</span>
               </div>
             </Link>
-            <Link className="pcard2" href="/plan-your-event">
+            <Link className="pcard2" href="/plan-your-event" data-skew>
               <span className="pcard2__img"><Image src={byName("booth-stage").src} alt="" width={1400} height={1046} sizes="(min-width: 820px) 480px, 100vw" data-parallax /></span>
-              <div className="pcard2__body">
+              <div className="pcard2__body" data-lag="0.5">
                 <span className="kicker">Brands, venues, malls</span>
                 <h3>Corporate, brand &amp; venue events</h3>
                 <p>Launches, activations, showrooms and exhibitions. Permanent setups can be done if needed.</p>
@@ -110,10 +111,9 @@ export default function Home() {
           <span className="eyebrow" data-reveal>Our experiences</span>
           <h2 className="mega" data-reveal>Five ways to make an event <em>memorable.</em></h2>
           <p className="lead" data-reveal>Each one is brought, set up and run by our crew. Mix them into a single plan for your client.</p>
-          <div className="sxlayout">
-            <ShowcaseIndex />
+          <ExperienceStage>
             <SolutionShowcase />
-          </div>
+          </ExperienceStage>
           <div className="btn-row"><Link className="btn btn--violet" href="/solutions" data-magnetic>Compare all five</Link></div>
         </div>
       </section>
@@ -131,7 +131,7 @@ export default function Home() {
       {/* 5. Connect */}
       <section className="section section--paper" id="s-connect">
         <div className="wrap connect">
-          <div>
+          <div data-speed="1.05">
             <span className="eyebrow" data-reveal>Connect</span>
             <h2 className="mega" data-reveal>Let&apos;s talk about your <em>next event.</em></h2>
             <p className="lead" data-reveal>Tell us the date and the idea. One person from our team will look after your brief from first message to the last guest.</p>
@@ -145,7 +145,7 @@ export default function Home() {
             </div>
             <p className="note" data-reveal>{site.address.line1}, {site.address.line2}. <a href={`mailto:${site.email}`}>{site.email}</a></p>
           </div>
-          <div data-reveal><QuickConnect /></div>
+          <div data-speed="0.94"><div data-reveal><QuickConnect /></div></div>
         </div>
       </section>
 
@@ -161,9 +161,9 @@ export default function Home() {
       {/* 7. Outro */}
       <section className="section section--dark outro" id="s-outro">
         <FloorBackdrop />
-        <div className="wrap center">
+        <div className="wrap center" data-zoom>
           <h2 className="mega" data-reveal>Is your client&apos;s date <em>still free?</em></h2>
-          <p className="lead center" data-reveal>{site.proof}. Tell us the event and date, and our team will get back to you on WhatsApp or email.</p>
+          <ReadingText className="lead center">{`${site.proof}. Tell us the event and date, and our team will get back to you on WhatsApp or email.`}</ReadingText>
           <div className="btn-row" style={{ justifyContent: "center" }} data-reveal>
             <Link className="btn btn--lime btn--xl" href="/plan-your-event" data-magnetic>Check your date</Link>
             <a className="btn btn--ghost btn--xl" href={`tel:${site.phones[0].tel}`} data-magnetic>Call {site.phones[0].display}</a>
