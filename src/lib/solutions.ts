@@ -6,6 +6,8 @@ export type Solution = {
   slug: string;
   name: string;
   short: string;
+  /** A fuller plain-language explanation for the home page showcase. */
+  detail: string;
   best: string[];
   /** "any" = works in lit venues; "low" = a light-based solution that looks best in low light. */
   light: "any" | "low";
@@ -22,6 +24,7 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: "magixpix",
+    detail: "Guests step up, add their name and email if they like, and pose after a countdown. Prints come on different paper types, in wooden-frame and non-frame formats, and carry your client's names and theme. Our crew runs the booth for the time you book.",
     name: "MagixPix photo booth",
     short: "A touchscreen photo booth. Every guest leaves with a themed print and a digital copy by email and WhatsApp.",
     best: ["Weddings", "Receptions", "Sangeet", "Brand activations"],
@@ -34,6 +37,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "floor-projection",
+    detail: "A projector and sensors turn an entrance, aisle or dance floor into a surface that responds as guests walk and dance. We match the content to your client's theme. It looks best in low light, so we will ask about the venue's lighting.",
     name: "Floor projection",
     short: "An interactive floor that reacts to every step: a welcome with names, petals, patterns and games.",
     best: ["Entrances", "Aisles", "Dance floors", "Kids' zones"],
@@ -46,6 +50,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "gobo-lens-projection",
+    detail: "Each gobo is made for the event, static or rotating, and takes at least a week, so send the name or logo early. It looks best in low light. You can rent it, or buy it and we will do the one-time setup.",
     name: "Gobo lens projection",
     short: "A custom gobo lens projector that throws a name, monogram or logo in light onto a floor, wall or ceiling.",
     best: ["Monograms", "Welcome walls", "Brand logos", "Shop fronts"],
@@ -58,6 +63,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "3d-fan",
+    detail: "Use it for a logo, a product or a message. It works best in dim light against a dark background. Mostly rented, and it can also be sold. Tell us the space and we will advise on size.",
     name: "3D fan",
     short: "A spinning LED fan that shows floating, 3D-style visuals in the air.",
     best: ["Shop fronts", "Reception desks", "Exhibition stands", "Launches"],
@@ -70,6 +76,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "projection-mapping",
+    detail: "The surface itself becomes the show. It needs custom content made for the surface, so talk to us early. It looks best after dark.",
     name: "Projection mapping",
     short: "Animation mapped to the exact edges of buildings, stages, products and wedding venues.",
     best: ["Launches", "Stages", "Façades", "Large weddings"],

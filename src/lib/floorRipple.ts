@@ -19,7 +19,7 @@ type Particle = {
 };
 
 const PALETTE = ["#a3fa04", "#b98cff", "#ffffff", "#5002b0"];
-const LIME: [number, number, number] = [163, 250, 4];
+const LIME: [number, number, number] = [196, 232, 107];
 const LILAC: [number, number, number] = [185, 140, 255];
 const VIOLET: [number, number, number] = [80, 2, 176];
 
@@ -110,14 +110,14 @@ export function initFloor(
           fill = "rgba(185,140,255,0.045)";
         } else if (e < 0.55) {
           const t = e / 0.55;
-          fill = `rgba(${mix(VIOLET, LILAC, t)},${(0.12 + t * 0.5).toFixed(3)})`;
+          fill = `rgba(${mix(VIOLET, LILAC, t)},${(0.1 + t * 0.4).toFixed(3)})`;
         } else {
           const t = (e - 0.55) / 0.45;
-          fill = `rgba(${mix(LILAC, LIME, t)},${(0.6 + t * 0.4).toFixed(3)})`;
-          glow = 14 * t;
+          fill = `rgba(${mix(LILAC, LIME, t)},${(0.5 + t * 0.3).toFixed(3)})`;
+          glow = 0;
         }
         ctx.shadowBlur = glow;
-        ctx.shadowColor = glow ? "rgba(163,250,4,0.9)" : "transparent";
+        ctx.shadowColor = "transparent";
         ctx.fillStyle = fill;
         ctx.beginPath();
         ctx.roundRect(x + 2, y + 2, s, s, 6);

@@ -57,17 +57,9 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
           .add(() => { root.current?.querySelectorAll<HTMLElement>(".hero__title .w").forEach((w) => { w.style.overflow = "visible"; }); })
           .from(".hero__beam", { scaleX: 0, transformOrigin: "left center", duration: 1.1, ease: "expo.out" }, "-=0.5")
           .from(".hero__lead", { autoAlpha: 0, y: 26, duration: 0.8 }, "-=0.7")
-          .from(".hero__actions > *", { autoAlpha: 0, y: 24, scale: 0.9, duration: 0.6, stagger: 0.1 }, "-=0.5")
-          .from(".hero__aside [data-depth]", { autoAlpha: 0, y: -160, rotate: (i) => (i % 2 ? 18 : -18), duration: 1.2, stagger: 0.18, ease: "back.out(1.5)" }, "-=1")
+          .from(".hero__actions > *", { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.1 }, "-=0.5")
+          .from(".hero__aside [data-depth]", { autoAlpha: 0, y: -60, duration: 1, stagger: 0.15, ease: "power3.out" }, "-=1")
           .from(".hero__foot > *", { autoAlpha: 0, y: 20, duration: 0.6, stagger: 0.1 }, "-=0.6");
-
-        // Electric flicker on the highlighted words, like a neon sign finding its power.
-        gsap.fromTo(
-          ".hero__title .em",
-          { textShadow: "0 0 0 rgba(163,250,4,0)" },
-          { textShadow: "0 0 28px rgba(163,250,4,0.65), 0 0 60px rgba(163,250,4,0.3)", duration: 0.12, repeat: 7, yoyo: true, ease: "none", delay: 1.4, repeatRefresh: false },
-        );
-        gsap.to(".hero__title .em", { textShadow: "0 0 24px rgba(163,250,4,0.55), 0 0 56px rgba(163,250,4,0.25)", delay: 2.4, duration: 1.4, repeat: -1, yoyo: true, ease: "sine.inOut" });
 
         // Count-up for the proof number.
         const counter = root.current?.querySelector<HTMLElement>("[data-count]");
