@@ -19,13 +19,15 @@ type Props = {
   bg?: string;
   /** Optional looping clip behind the floor (own event footage). The poster shows for reduced-motion users. */
   video?: { src: string; poster: string };
+  /** Anchor id for the section, used by the home page section index. */
+  id?: string;
 };
 
 /**
  * Hero whose background IS the interactive floor: electric tiles light up under the cursor or finger,
  * the headline slams in word by word, and floating photos drift with the pointer.
  */
-export default function Hero({ eyebrow, words, lead, actions, aside, foot, compact, bg, video }: Props) {
+export default function Hero({ eyebrow, words, lead, actions, aside, foot, compact, bg, video, id }: Props) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
@@ -51,6 +53,8 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
 
       mm.add(MOTION_OK, () => {
         const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+        // Fail-safe: if frames are slow, finish the entrance after 4.5 s of real time so nothing stays hidden.
+        const finish = window.setTimeout(() => { if (tl.progress() < 1) tl.progress(1); }, 4500);
         tl.set(".hero__title .wi", { yPercent: 115, rotate: 6, visibility: "visible" })
           .from(".hero__eyebrow", { autoAlpha: 0, x: -30, duration: 0.7 })
           .to(".hero__title .wi", { yPercent: 0, rotate: 0, duration: 0.95, stagger: 0.09 }, "-=0.35")
@@ -69,6 +73,7 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
           const o = { v: 0 };
           gsap.to(o, { v: end, duration: 2.2, delay: 1.6, ease: "power2.out", onUpdate: () => { counter.textContent = String(Math.round(o.v)); } });
         }
+        return () => window.clearTimeout(finish);
       });
 
       mm.add(`${MOTION_OK} and (min-width: 900px)`, () => {
@@ -87,10 +92,12 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
 
       // Scroll-away: content drifts up and the floor dims as you leave the hero.
       mm.add(MOTION_OK, () => {
-        gsap.to(".hero__content", {
-          yPercent: -14, autoAlpha: 0.2, ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-        });
+        const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+        gsap.to(".hero__content", { yPercent: -10, autoAlpha: 0.15, ease: "none", scrollTrigger: st });
+        // The footage slowly pushes in, the photo stack drifts upward faster than the page, the cue fades.
+        gsap.fromTo(".hero__video, .hero__floor, .hero__bg", { scale: 1 }, { scale: 1.12, ease: "none", scrollTrigger: st });
+        gsap.to(".hero__aside", { yPercent: -22, ease: "none", scrollTrigger: st });
+        gsap.to(".hero__cue", { autoAlpha: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "+=240", scrub: true } });
       });
 
       return () => mm.revert();
@@ -99,11 +106,16 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
   );
 
   return (
-    <section ref={root} className={`hero hero--electric${compact ? " hero--compact" : ""}`}>
+    <section ref={root} id={id} className={`hero hero--electric${compact ? " hero--compact" : ""}`}>
       {video && <video ref={clip} className="hero__video" src={video.src} poster={video.poster} muted loop playsInline preload="auto" aria-hidden />}
       {bg && !video && <Image className="hero__bg" src={bg} alt="" fill priority sizes="100vw" />}
       <canvas ref={canvas} className="hero__floor" aria-hidden />
       <div className="hero__vignette" aria-hidden />
+      {!compact && (
+        <button type="button" className="hero__cue" aria-label="Scroll down" onClick={() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" })}>
+          <span>Scroll</span><i aria-hidden />
+        </button>
+      )}
       <div className="wrap hero__content">
         <div className={`hero__grid${aside ? " hero__grid--aside" : ""}`}>
           <div className="hero__copy">

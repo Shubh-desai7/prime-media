@@ -9,13 +9,15 @@ type Props = {
   /** CSS aspect ratio of the clip, e.g. "16 / 9". Keeps layout stable before the video loads. */
   ratio?: string;
   className?: string;
+  /** Let the video drift slowly inside its frame as the page scrolls. */
+  parallax?: boolean;
 };
 
 /**
  * Silent looping clip of a real Prime Media event. Plays only while on screen, never autoplays for
  * reduced-motion users (they get the poster plus native controls), and loads metadata only until it is needed.
  */
-export default function LoopVideo({ src, poster, caption, ratio = "16 / 9", className }: Props) {
+export default function LoopVideo({ src, poster, caption, ratio = "16 / 9", className, parallax }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [calm, setCalm] = useState(false);
 
@@ -35,7 +37,7 @@ export default function LoopVideo({ src, poster, caption, ratio = "16 / 9", clas
 
   return (
     <figure className={`lv${className ? " " + className : ""}`} style={{ aspectRatio: ratio }}>
-      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" controls={calm} aria-label={caption} />
+      <video ref={ref} data-parallax={parallax ? "" : undefined} src={src} poster={poster} muted loop playsInline preload="metadata" controls={calm} aria-label={caption} />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

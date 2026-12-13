@@ -7,6 +7,7 @@ import HowSteps from "@/components/HowSteps";
 import Interactions from "@/components/Interactions";
 import QuickConnect from "@/components/QuickConnect";
 import ShowcaseIndex from "@/components/ShowcaseIndex";
+import SectionDots from "@/components/SectionDots";
 import SolutionShowcase from "@/components/SolutionShowcase";
 import { byName } from "@/lib/photos";
 import { site, whatsappLink } from "@/lib/site";
@@ -39,6 +40,7 @@ export default function Home() {
     <>
       {/* 1. Hero */}
       <Hero
+        id="s-hero"
         video={{ src: "/video/hero.mp4", poster: "/images/posters/hero.jpg" }}
         eyebrow="Interactive experiences for event teams · Gujarat & Maharashtra"
         words={words}
@@ -75,13 +77,13 @@ export default function Home() {
       />
 
       {/* 2. Start with your event */}
-      <section className="section section--paper">
+      <section className="section section--paper" id="s-plan">
         <div className="wrap">
           <span className="eyebrow" data-reveal>Start with your event</span>
           <h2 className="mega" data-reveal>What are you <em>planning?</em></h2>
           <div className="pcards" data-reveal-group>
             <Link className="pcard2" href="/weddings-and-social-events">
-              <Image src={byName("welcome-sign").src} alt="" width={1400} height={1046} sizes="(min-width: 820px) 640px, 100vw" />
+              <span className="pcard2__img"><Image src={byName("welcome-sign").src} alt="" width={1400} height={1046} sizes="(min-width: 820px) 640px, 100vw" data-parallax /></span>
               <div className="pcard2__body">
                 <span className="kicker">Our priority</span>
                 <h3>Weddings &amp; social events</h3>
@@ -90,7 +92,7 @@ export default function Home() {
               </div>
             </Link>
             <Link className="pcard2" href="/plan-your-event">
-              <Image src={byName("booth-stage").src} alt="" width={1400} height={1046} sizes="(min-width: 820px) 480px, 100vw" />
+              <span className="pcard2__img"><Image src={byName("booth-stage").src} alt="" width={1400} height={1046} sizes="(min-width: 820px) 480px, 100vw" data-parallax /></span>
               <div className="pcard2__body">
                 <span className="kicker">Brands, venues, malls</span>
                 <h3>Corporate, brand &amp; venue events</h3>
@@ -103,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* 3. All experiences */}
-      <section className="section section--white" id="experiences">
+      <section className="section section--white" id="s-experiences">
         <div className="wrap">
           <span className="eyebrow" data-reveal>Our experiences</span>
           <h2 className="mega" data-reveal>Five ways to make an event <em>memorable.</em></h2>
@@ -117,7 +119,7 @@ export default function Home() {
       </section>
 
       {/* 4. How we work */}
-      <section className="section section--mist">
+      <section className="section section--mist" id="s-how">
         <div className="wrap">
           <span className="eyebrow" data-reveal>How we work</span>
           <h2 className="mega" data-reveal>From your brief <em>to the last guest.</em></h2>
@@ -127,7 +129,7 @@ export default function Home() {
       </section>
 
       {/* 5. Connect */}
-      <section className="section section--paper" id="connect">
+      <section className="section section--paper" id="s-connect">
         <div className="wrap connect">
           <div>
             <span className="eyebrow" data-reveal>Connect</span>
@@ -148,7 +150,7 @@ export default function Home() {
       </section>
 
       {/* 6. FAQ */}
-      <section className="section section--white">
+      <section className="section section--white" id="s-faq">
         <div className="wrap" style={{ maxWidth: 820 }}>
           <span className="eyebrow" data-reveal>Good to know</span>
           <h2 className="mega" data-reveal>Questions <em>event teams ask.</em></h2>
@@ -157,7 +159,7 @@ export default function Home() {
       </section>
 
       {/* 7. Outro */}
-      <section className="section section--dark outro">
+      <section className="section section--dark outro" id="s-outro">
         <FloorBackdrop />
         <div className="wrap center">
           <h2 className="mega" data-reveal>Is your client&apos;s date <em>still free?</em></h2>
@@ -168,6 +170,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <SectionDots />
       <Interactions />
     </>
   );

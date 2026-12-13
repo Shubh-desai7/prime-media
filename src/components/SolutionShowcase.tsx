@@ -8,7 +8,7 @@ function Media({ s }: { s: Solution }) {
   if (s.slug === "floor-projection") {
     return (
       <>
-        <LoopVideo src="/video/welcome-floor.mp4" poster="/images/posters/welcome-floor.jpg" ratio="16 / 10" />
+        <LoopVideo src="/video/welcome-floor.mp4" poster="/images/posters/welcome-floor.jpg" ratio="16 / 10" parallax />
         <p className="sx__cap">Our welcome floor at a wedding entrance.</p>
       </>
     );
@@ -40,9 +40,9 @@ export default function SolutionShowcase() {
       {solutions.map((s, i) => {
         const l = solutionLink(s);
         return (
-          <article key={s.slug} id={`exp-${s.slug}`} className={`sx${i % 2 ? " sx--rev" : ""}`} data-reveal>
-            <figure className="sx__media"><Media s={s} /></figure>
-            <div className="sx__body">
+          <article key={s.slug} id={`exp-${s.slug}`} className={`sx${i % 2 ? " sx--rev" : ""}`}>
+            <figure className="sx__media" data-reveal={i % 2 ? "right" : "left"}><Media s={s} /></figure>
+            <div className="sx__body" data-reveal={i % 2 ? "left" : "right"}>
               <span className="sx__n">0{i + 1}</span>
               <h3>{s.name}</h3>
               <p className="sx__lead">{s.short}</p>
