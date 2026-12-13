@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ReactNode, useEffect, useRef } from "react";
 import { initFloor } from "@/lib/floorRipple";
-import { FINE_POINTER, MOTION_OK, gsap, useGSAP } from "@/lib/gsap";
+import { Draggable, MOTION_OK, gsap, useGSAP } from "@/lib/gsap";
 
 type Word = { t: string; em?: boolean };
 
@@ -58,7 +58,7 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
           .from(".hero__beam", { scaleX: 0, transformOrigin: "left center", duration: 1.1, ease: "expo.out" }, "-=0.5")
           .from(".hero__lead", { autoAlpha: 0, y: 26, duration: 0.8 }, "-=0.7")
           .from(".hero__actions > *", { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.1 }, "-=0.5")
-          .from(".hero__aside [data-depth]", { autoAlpha: 0, y: -60, duration: 1, stagger: 0.15, ease: "power3.out" }, "-=1")
+          .from(".hero__aside .polaroid", { autoAlpha: 0, y: -60, duration: 1, stagger: 0.15, ease: "power3.out" }, "-=1")
           .from(".hero__foot > *", { autoAlpha: 0, y: 20, duration: 0.6, stagger: 0.1 }, "-=0.6");
 
         // Count-up for the proof number.
@@ -71,20 +71,18 @@ export default function Hero({ eyebrow, words, lead, actions, aside, foot, compa
         }
       });
 
-      mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => {
-        // Pointer parallax: each floating photo moves at its own depth.
-        const els = gsap.utils.toArray<HTMLElement>(".hero__aside [data-depth]");
-        const movers = els.map((el) => ({
-          x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" }),
-          y: gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" }),
-          d: Number(el.dataset.depth),
-        }));
-        const move = (e: PointerEvent) => {
-          const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
-          movers.forEach((m) => { m.x(nx * m.d * -1); m.y(ny * m.d * -1); });
-        };
-        window.addEventListener("pointermove", move);
-        return () => window.removeEventListener("pointermove", move);
+      mm.add(`${MOTION_OK} and (min-width: 900px)`, () => {
+        // The photo stack can be dragged around and tossed aside; the last one touched comes to the front.
+        const items = gsap.utils.toArray<HTMLElement>(".hero__aside .polaroid");
+        let z = 10;
+        const drags = Draggable.create(items, {
+          type: "x,y",
+          bounds: root.current ?? undefined,
+          edgeResistance: 0.75,
+          onPress: function (this: Draggable) { z += 1; gsap.set(this.target, { zIndex: z }); gsap.to(this.target, { scale: 1.04, duration: 0.2 }); },
+          onRelease: function (this: Draggable) { gsap.to(this.target, { scale: 1, rotation: gsap.utils.random(-7, 7), duration: 0.4, ease: "power2.out" }); },
+        });
+        return () => drags.forEach((d) => d.kill());
       });
 
       // Scroll-away: content drifts up and the floor dims as you leave the hero.

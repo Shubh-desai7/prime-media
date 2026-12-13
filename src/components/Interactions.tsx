@@ -1,6 +1,6 @@
 "use client";
 
-import { FINE_POINTER, MOTION_OK, ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
+import { FINE_POINTER, MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from "@/lib/gsap";
 
 /**
  * Site-wide motion layer. Pages stay server-rendered and simply opt in with data attributes:
@@ -22,6 +22,7 @@ export default function Interactions() {
       mm.add(MOTION_OK, () => {
         // Scroll reveals
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+          if (el.classList.contains("mega")) return; // headings are revealed line by line below
           const v = el.dataset.reveal;
           gsap.from(el, {
             autoAlpha: 0,
@@ -31,6 +32,16 @@ export default function Interactions() {
             duration: 0.9,
             ease: "power3.out",
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          });
+        });
+        // Headings rise line by line out of a mask.
+        gsap.utils.toArray<HTMLElement>(".mega").forEach((el) => {
+          SplitText.create(el, {
+            type: "lines", mask: "lines", autoSplit: true,
+            onSplit: (self) => gsap.from(self.lines, {
+              yPercent: 105, duration: 0.9, stagger: 0.09, ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            }),
           });
         });
         gsap.utils.toArray<HTMLElement>("[data-reveal-group]").forEach((group) => {

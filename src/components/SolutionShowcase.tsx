@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import LoopVideo from "@/components/LoopVideo";
 import Motif from "@/components/Motif";
-import { byName } from "@/lib/photos";
+import PrintStack from "@/components/PrintStack";
 import { solutionLink, solutions, type Solution } from "@/lib/solutions";
 
 function Media({ s }: { s: Solution }) {
@@ -15,11 +14,10 @@ function Media({ s }: { s: Solution }) {
     );
   }
   if (s.slug === "magixpix") {
-    const p = byName("prints-frames");
     return (
       <>
-        <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 900px) 540px, 100vw" />
-        <p className="sx__cap">Printed keepsakes from one of our events.</p>
+        <PrintStack />
+        <p className="sx__cap">Printed keepsakes from our events. Hover to fan them out, or press to bring the next one forward.</p>
       </>
     );
   }
@@ -27,7 +25,10 @@ function Media({ s }: { s: Solution }) {
   return (
     <>
       <Motif kind={kind} />
-      <p className="sx__cap">Illustration. We would rather show you live than borrow someone else&apos;s clip.</p>
+      <p className="sx__cap">
+        Illustration: {kind === "gobo" ? "move your pointer to steer the light" : kind === "fan" ? "hover to speed up the fan" : "tap the windows to light them"}.
+        We would rather show you live than borrow someone else&apos;s clip.
+      </p>
     </>
   );
 }
@@ -39,7 +40,7 @@ export default function SolutionShowcase() {
       {solutions.map((s, i) => {
         const l = solutionLink(s);
         return (
-          <article key={s.slug} className={`sx${i % 2 ? " sx--rev" : ""}`} data-reveal>
+          <article key={s.slug} id={`exp-${s.slug}`} className={`sx${i % 2 ? " sx--rev" : ""}`} data-reveal>
             <figure className="sx__media"><Media s={s} /></figure>
             <div className="sx__body">
               <span className="sx__n">0{i + 1}</span>

@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import Faq from "@/components/Faq";
+import FloorBackdrop from "@/components/FloorBackdrop";
 import Hero from "@/components/Hero";
+import HowSteps from "@/components/HowSteps";
 import Interactions from "@/components/Interactions";
 import QuickConnect from "@/components/QuickConnect";
+import ShowcaseIndex from "@/components/ShowcaseIndex";
 import SolutionShowcase from "@/components/SolutionShowcase";
 import { byName } from "@/lib/photos";
 import { site, whatsappLink } from "@/lib/site";
@@ -59,6 +62,7 @@ export default function Home() {
             <figure className="polaroid polaroid--c" data-depth="20">
               <Image src={polC.src} alt="" width={polC.width} height={polC.height} sizes="220px" />
             </figure>
+            <p className="hero__hint">Drag the photos around</p>
           </>
         }
         foot={
@@ -104,7 +108,10 @@ export default function Home() {
           <span className="eyebrow" data-reveal>Our experiences</span>
           <h2 className="mega" data-reveal>Five ways to make an event <em>memorable.</em></h2>
           <p className="lead" data-reveal>Each one is brought, set up and run by our crew. Mix them into a single plan for your client.</p>
-          <SolutionShowcase />
+          <div className="sxlayout">
+            <ShowcaseIndex />
+            <SolutionShowcase />
+          </div>
           <div className="btn-row"><Link className="btn btn--violet" href="/solutions" data-magnetic>Compare all five</Link></div>
         </div>
       </section>
@@ -114,9 +121,7 @@ export default function Home() {
         <div className="wrap">
           <span className="eyebrow" data-reveal>How we work</span>
           <h2 className="mega" data-reveal>From your brief <em>to the last guest.</em></h2>
-          <ol className="steps steps--4" data-reveal-group>
-            {steps.map((s) => (<li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>))}
-          </ol>
+          <HowSteps steps={steps} />
           <div className="btn-row"><Link className="btn btn--violet" href="/how-we-work" data-magnetic>See how we work</Link></div>
         </div>
       </section>
@@ -153,6 +158,7 @@ export default function Home() {
 
       {/* 7. Outro */}
       <section className="section section--dark outro">
+        <FloorBackdrop />
         <div className="wrap center">
           <h2 className="mega" data-reveal>Is your client&apos;s date <em>still free?</em></h2>
           <p className="lead center" data-reveal>{site.proof}. Tell us the event and date, and our team will get back to you on WhatsApp or email.</p>
